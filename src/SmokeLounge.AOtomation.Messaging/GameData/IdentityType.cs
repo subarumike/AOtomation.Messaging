@@ -72,6 +72,8 @@ namespace SmokeLounge.AOtomation.Messaging.GameData
 
         GfxEffect = 0x0000CF26,
 
+        SpecialAction = 0x0000DEB0,
+
         MissionEntrance = 0x0000DAC6,
 
         MissionTerminal = 0x0000DCA1,

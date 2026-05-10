@@ -234,6 +234,8 @@ namespace SmokeLounge.AOtomation.Messaging.Messages
 
         CharDCMove = 0x54111123, 
 
+        ClientMoveItemToInventory = 0x5469373f,
+
         PlayfieldAllTowers = 0x55220726, 
 
         KnuBotFinishTrade = 0x55682b24, 

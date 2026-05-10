@@ -38,11 +38,17 @@ namespace SmokeLounge.AOtomation.Messaging.Messages.N3Messages
 
         SetNanoDuration = 0x00000062,
 
+        ItemAnim = 0x00000063,
+
+        Death = 0x00000063,
+
         InfoRequest = 0x00000069,
 
         FinishNanoCasting = 0x0000006B,
 
         InterruptNanoCasting = 0x0000006C,
+
+        UseActionFinished = 0x0000006E,
 
         DeleteItem = 0x00000070,
 
@@ -52,15 +58,27 @@ namespace SmokeLounge.AOtomation.Messaging.Messages.N3Messages
 
         Equip = 0x00000083,
 
+        SpecialUnavailable = 0x00000084,
+
+        Die = 0x00000098,
+
         StartedSneaking = 0x000000A2,
 
         StartSneak = 0x000000A3,
+
+        SpecialAvailable = 0x000000A4,
+
+        DisableXP = 0x000000A5,
 
         Search = 0x00000066,
 
         ChangeVisualFlag = 0x000000A6,
 
         ChangeAnimationAndStance = 0x000000A7,
+
+        SpecialUsed = 0x000000AA,
+
+        SitDown = 0x00000107,
 
         UploadNano = 0x000000CC,
 

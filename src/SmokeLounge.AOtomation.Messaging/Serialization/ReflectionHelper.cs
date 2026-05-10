@@ -25,37 +25,13 @@ namespace SmokeLounge.AOtomation.Messaging.Serialization
         public static MethodInfo GetMethodInfo<TSource, TSignature>(
             Expression<Func<TSource, TSignature>> lambdaExpression)
         {
-            var unaryExpression = lambdaExpression.Body as UnaryExpression;
-            if (unaryExpression == null)
+            MethodInfo methodInfo;
+            if (TryGetMethodInfo(lambdaExpression.Body, out methodInfo))
             {
-                throw new InvalidOperationException();
+                return methodInfo;
             }
 
-            var methodCallExpression = unaryExpression.Operand as MethodCallExpression;
-            if (methodCallExpression == null)
-            {
-                throw new InvalidOperationException();
-            }
-
-            if (methodCallExpression.Arguments.Count < 3)
-            {
-                throw new InvalidOperationException();
-            }
-
-            // TODO: use methodCallExpression.Object with .NET 4.5
-            var constantExpression = methodCallExpression.Arguments[2] as ConstantExpression;
-            if (constantExpression == null)
-            {
-                throw new InvalidOperationException();
-            }
-
-            var methodInfo = constantExpression.Value as MethodInfo;
-            if (methodInfo == null)
-            {
-                throw new InvalidOperationException();
-            }
-
-            return methodInfo;
+            throw new InvalidOperationException();
         }
 
         public static PropertyInfo GetPropertyInfo<TSource>(Expression<Func<TSource, object>> propertyExpression)
@@ -94,6 +70,49 @@ namespace SmokeLounge.AOtomation.Messaging.Serialization
         public static bool IsStruct(Type type)
         {
             return type.IsValueType && type.IsPrimitive == false && type.IsEnum == false;
+        }
+
+        private static bool TryGetMethodInfo(Expression expression, out MethodInfo methodInfo)
+        {
+            methodInfo = null;
+
+            var unaryExpression = expression as UnaryExpression;
+            if (unaryExpression != null)
+            {
+                return TryGetMethodInfo(unaryExpression.Operand, out methodInfo);
+            }
+
+            var constantExpression = expression as ConstantExpression;
+            if (constantExpression != null)
+            {
+                methodInfo = constantExpression.Value as MethodInfo;
+                return methodInfo != null;
+            }
+
+            var methodCallExpression = expression as MethodCallExpression;
+            if (methodCallExpression != null)
+            {
+                if (methodCallExpression.Object != null && methodCallExpression.Object.NodeType == ExpressionType.Parameter)
+                {
+                    methodInfo = methodCallExpression.Method;
+                    return true;
+                }
+
+                if (methodCallExpression.Object != null && TryGetMethodInfo(methodCallExpression.Object, out methodInfo))
+                {
+                    return true;
+                }
+
+                foreach (var argument in methodCallExpression.Arguments)
+                {
+                    if (TryGetMethodInfo(argument, out methodInfo))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
 
         #endregion

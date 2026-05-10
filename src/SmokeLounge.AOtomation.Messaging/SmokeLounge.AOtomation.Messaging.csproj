@@ -9,7 +9,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>SmokeLounge.AOtomation.Messaging</RootNamespace>
     <AssemblyName>SmokeLounge.AOtomation.Messaging</AssemblyName>
-    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <BaseOutputPath>$(SolutionDir)..\bin\</BaseOutputPath>
     <BaseIntermediateOutputPath>$(SolutionDir)..\obj\</BaseIntermediateOutputPath>
     <CodeContractsAssemblyMode>0</CodeContractsAssemblyMode>
@@ -213,6 +213,7 @@
     <Compile Include="Messages\N3Messages\DespawnMessage.cs" />
     <Compile Include="Messages\N3Messages\ChatCmdMessage.cs" />
     <Compile Include="Messages\N3Messages\ChatTextMessage.cs" />
+    <Compile Include="Messages\N3Messages\ClientMoveItemToInventoryMessage.cs" />
     <Compile Include="Messages\N3Messages\FeedbackMessage.cs" />
     <Compile Include="Messages\N3Messages\FormatFeedbackMessage.cs" />
     <Compile Include="Messages\N3Messages\InfoPacketMessage.cs" />
